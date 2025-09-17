@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación de Boda - Victoria & Gastón</title>
+
+<!-- Fuentes y Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Lightbox -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background: linear-gradient(135deg,#fff1f3,#fefefe);
+  color:#333;
+  text-align:center;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Fondo animado tipo acuarela */
+body::before{
+  content:'';
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background: radial-gradient(circle at 30% 30%, rgba(248,205,218,0.3), transparent 70%),
+              radial-gradient(circle at 70% 70%, rgba(29,43,100,0.15), transparent 70%);
+  z-index:-2;
+  animation: moveBg 30s linear infinite;
+}
+@keyframes moveBg{
+  0%{background-position:0 0,100% 100%;}
+  50%{background-position:50% 50%,50% 50%;}
+  100%{background-position:0 0,100% 100%;}
+}
+
+/* Partículas flotantes */
+.particle{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#f8cdda;
+  opacity:0.7;
+  border-radius:50%;
+  animation: floatUp linear infinite;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) scale(0.5);opacity:0.7;}
+  100%{transform:translateY(-50px) scale(1);opacity:0;}
+}
+
+header{
+  background: linear-gradient(135deg,#f8cdda,#1d2b64);
+  color:white;
+  padding:100px 20px;
+  animation: fadeInDown 2s;
+  position:relative;
+}
+header h1{
+  font-family:'Playfair Display',serif;
+  font-size:3em;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+header p{
+  font-size:1.3em;
+  margin-top:10px;
+}
+
+section{
+  padding:50px 20px;
+  position:relative;
+  z-index:1;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:2em;
+  margin-bottom:30px;
+  position:relative;
+}
+h2::after{
+  content:'';
+  display:block;
+  width:60px;
+  height:3px;
+  background:#f8cdda;
+  margin:10px auto 0;
+  border-radius:2px;
+}
+
+/* Tarjetas animadas */
+.card{
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.1);
+  margin:20px auto;
+  max-width:800px;
+  padding:30px;
+  transition: transform 0.3s, background 1s, color 1s;
+}
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* Efecto al hacer scroll */
+.card.scroll-visible{
+  background: linear-gradient(135deg,#f8cdda,#fff1f3);
+  color:#1d2b64;
+}
+
+/* Galería tipo masonry */
+.fotos{
+  column-count:3;
+  column-gap:20px;
+  max-width:1000px;
+  margin:0 auto;
+}
+.fotos a{
+  display:inline-block;
+  width:100%;
+  margin-bottom:20px;
+  transition: transform 0.4s, box-shadow 0.4s;
+  border-radius:15px;
+  overflow:hidden;
+}
+.fotos a img{
+  width:100%;
+  display:block;
+  border-radius:15px;
+}
+.fotos a:hover{
+  transform:scale(1.05);
+  box-shadow:0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Regalos */
+.regalos p span{
+  display:block;
+  font-weight:bold;
+  margin-top:10px;
+  font-size:1.1em;
+  color:#1d2b64;
+}
+
+/* Iframes */
+iframe{
+  border:none;
+  width:100%;
+  max-width:600px;
+  height:450px;
+  border-radius:15px;
+  margin-top:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+.asistencia iframe{height:650px;}
+
+/* Contador */
+.countdown{
+  font-size:1.5em;
+  font-weight:bold;
+  color:#1d2b64;
+  margin-top:20px;
+}
+@media(max-width:768px){.fotos{column-count:1;}}
+</style>
+</head>
+<body>
+
+<script>
+for(let i=0;i<25;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=5+Math.random()*5+'s';
+  p.style.width=10+Math.random()*15+'px';
+  p.style.height=p.style.width;
+  document.body.appendChild(p);
+}
+</script>
+
+<header>
+<h1 class="animate__animated animate__fadeInDown">Victoria & Gastón</h1>
+<p class="animate__animated animate__fadeInDown animate__delay-1s">¡Nos casamos! Y queremos compartir este momento único contigo ✨</p>
+</header>
+
+<section class="animate__animated animate__fadeInUp">
+<h2>Faltan para nuestra boda</h2>
+<div class="countdown" id="countdown"></div>
+</section>
+
+<section class="fotos animate__animated animate__fadeInUp">
+<h2>Nuestros Momentos</h2>
+<a href="20230708_162008.jpg" data-lightbox="gallery" data-title="Foto en la nieve"><img src="20230708_162008.jpg" alt="Foto en la nieve"></a>
+<a href="IMG-20231123-WA0029.jpg" data-lightbox="gallery" data-title="Foto en la ciudad"><img src="IMG-20231123-WA0029.jpg" alt="Foto en la ciudad"></a>
+<a href="IMG_20210730_214015_396.jpg" data-lightbox="gallery" data-title="Foto con nuestra mascota"><img src="IMG_20210730_214015_396.jpg" alt="Foto con nuestra mascota"></a>
+</section>
+
+<section class="programa animate__animated animate__fadeInUp">
+<h2>Dónde y Cuándo</h2>
+<div class="card">
+<p><strong>Ceremonia:</strong> Registro Civil - 9 de Octubre, 10:30 AM</p>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3249.45481298925!2d-56.2073585!3d-34.9080865!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f7f81aaa1245f%3A0xeefeb945b3527310!2sOficina%20del%20Registro%20Civil!5e0!3m2!1ses!2suy!4v1694640000000" allowfullscreen></iframe>
+</div>
+<div class="card">
+<p><strong>Fiesta:</strong> Venue Fiestas & Eventos - 10 de Octubre, 21:00 PM</p>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3247.234263053032!2d-56.1590936!3d-34.8975032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f810039228bbb%3A0x467cb295a02beda8!2sVenue%20Fiestas%20%26%20Eventos!5e0!3m2!1ses!2suy!4v1694640000000" allowfullscreen></iframe>
+</div>
+</section>
+
+<section class="programa animate__animated animate__fadeInUp">
+<h2>Nuestra Historia</h2>
+<div class="card">
+<p>Desde el primer momento supimos que nuestras vidas se entrelazaban para siempre. Cada sonrisa, cada aventura y cada pequeño detalle nos ha traído hasta este día especial. Queremos compartir con ustedes nuestra alegría y celebrar juntos el comienzo de esta nueva etapa llena de amor y felicidad. 💕</p>
+</div>
+</section>
+
+<section class="regalos animate__animated animate__fadeInUp">
+<h2>Regalos</h2>
+<div class="card">
+<p>Tu presencia es nuestro mayor regalo, pero si deseás acompañarnos de manera especial, podés hacerlo a través de nuestras cuentas de ahorro:</p>
+<p><span>Cuenta en Pesos:</span> CA 110442360-00002</p>
+<p><span>Cuenta en Dólares:</span> CA 110442360-00001</p>
+<p>¡Gracias por ser parte de nuestra historia y ayudarnos a comenzar esta nueva etapa juntos! 💖</p>
+</div>
+</section>
+
+<section class="asistencia animate__animated animate__fadeInUp">
+<h2>Confirmá tu asistencia</h2>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdQ6n8Yr9kMHfu2DMkaFh2wWRAJIDyBgfDK9sjkUyCyBuZ9ig/viewform?embedded=true">Cargando…</iframe>
+</section>
+
+<script>
+// Contador
+const countDownDate = new Date("October 9, 2025 10:30:00").getTime();
+setInterval(function(){
+  const now = new Date().getTime();
+  const distance = countDownDate - now;
+  const days = Math.floor(distance/(1000*60*60*24));
+  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance%(1000*60))/1000);
+  document.getElementById("countdown").innerHTML=days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+  if(distance<0) document.getElementById("countdown").innerHTML="¡Hoy es nuestro día!";
+},1000);
+
+// Efecto scroll en tarjetas
+const cards=document.querySelectorAll('.card');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){ entry.target.classList.add('scroll-visible'); }
+  });
+},{threshold:0.3});
+cards.forEach(card=>observer.observe(card));
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+</body>
+</html>
